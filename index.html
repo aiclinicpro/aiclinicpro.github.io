@@ -132,6 +132,11 @@ header .btn{min-height:44px;padding:8px 20px;font-size:16px}
  </div>
 </div></section>
 
+<style>#new .nr{display:flex;gap:16px;overflow-x:auto;padding:6px 4px 18px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}#new .nr button{flex:0 0 min(74vw,270px);padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:none;cursor:pointer;scroll-snap-align:center}#new .nr img{display:block;width:100%;aspect-ratio:4/5}</style>
+<section id="new"><div class="w">
+ <div class="ttl"><h2 class="gold">الجديد في التطبيق</h2><div class="dia"><i></i><b></b><i></i></div><p>١١ ميزة نزلت في آخر التحديثات. دوس على أي بوستر عشان تكبّره</p></div>
+ <div class="nr" id="nr"></div>
+</div></section>
 <section class="all" id="details"><div class="w">
  <div class="ttl"><h2 class="gold">كل ميزة بالتفصيل</h2><div class="dia"><i></i><b></b><i></i></div><p>دوس على أي صورة تكبّرها</p></div>
  <div class="ag" id="ag"></div>
@@ -243,13 +248,14 @@ const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const draw=()=>{const L=all?D:D.slice(0,9);ag.innerHTML=L.map((f,i)=>`<div class="ac"><button data-i="${i}" aria-label="${esc(f.t)}"><img loading="lazy" src="${esc(f.img)}" alt="${esc(f.t)}"></button><div class="b"><div class="k">${f.n==='TRIAL'?'عرض البداية':'الميزة '+AR(f.n)}</div><h3>${esc(f.t)}</h3><p class="s">${esc(f.s)}</p><ul>${f.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`).join('');document.getElementById('mo').style.display=all?'none':''};
 const show=i=>{cur=(i+D.length)%D.length;li.src=D[cur].img;li.alt=D[cur].t;lb.classList.add('on')};
 ag.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)show(+b.dataset.i)});
+document.getElementById('nr').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)show(+b.dataset.i)});
 document.getElementById('mo').onclick=()=>{all=true;draw()};
 document.getElementById('lx').onclick=()=>lb.classList.remove('on');
 document.getElementById('lp').onclick=()=>show(cur-1);
 document.getElementById('ln').onclick=()=>show(cur+1);
 lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('on')});
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')show(cur+1);if(e.key==='ArrowRight')show(cur-1)});
-fetch('feats.json').then(r=>r.json()).then(d=>{const t=d.filter(f=>f.n==='TRIAL');D=t.concat(d.filter(f=>f.n!=='TRIAL'));draw()}).catch(()=>{ag.textContent='تعذّر تحميل المميزات'});
+fetch('feats.json').then(r=>r.json()).then(d=>{const t=d.filter(f=>f.n==='TRIAL');D=t.concat(d.filter(f=>f.n!=='TRIAL'));draw();document.getElementById('nr').innerHTML=D.map((f,i)=>f.new?`<button data-i="${i}" aria-label="${esc(f.t)}"><img loading="lazy" src="${esc(f.img)}" alt="${esc(f.t)}"></button>`:'').join('')}).catch(()=>{ag.textContent='تعذّر تحميل المميزات'});
 
 document.getElementById('st').innerHTML=T.map(([b,p])=>`<li><div><b>${esc(b)}</b><p>${esc(p)}</p></div></li>`).join('');
 }
